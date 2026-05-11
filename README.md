@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+# Jenkins Frontend Pipeline
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto utilizando **Jenkins**, **React**, **TypeScript**, **Vite** e **Vitest**.
 
-Currently, two official plugins are available:
+O objetivo deste projeto é demonstrar uma esteira automatizada de validação, testes e build de uma aplicação front-end, utilizando Jenkins rodando localmente via Docker e código versionado no GitHub.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Tecnologias utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- Vitest
+- Testing Library
+- ESLint
+- Jenkins
+- Docker
+- GitHub
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Objetivo do projeto
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Este projeto foi criado para praticar e demonstrar um fluxo de CI/CD com Jenkins aplicado a uma aplicação front-end.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+A pipeline executa automaticamente as seguintes etapas:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Checkout do código no GitHub
+2. Instalação das dependências
+3. Validação de lint
+4. Execução dos testes automatizados
+5. Geração do build de produção
+6. Arquivamento dos artefatos gerados
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Fluxo visual da pipeline
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+```mermaid
+flowchart LR
+    A[Desenvolvedor faz push no GitHub] --> B[Jenkins inicia a pipeline]
+    B --> C[Checkout do código]
+    C --> D[Instalação das dependências npm ci]
+    D --> E[Validação de lint]
+    E --> F[Execução dos testes com Vitest]
+    F --> G[Build da aplicação com Vite]
+    G --> H[Geração da pasta dist]
+    H --> I[Arquivamento dos artefatos no Jenkins]
+    I --> J[Pipeline finalizada com sucesso]
