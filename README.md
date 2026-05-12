@@ -2,6 +2,10 @@
 
 Projeto utilizando **Jenkins**, **React**, **TypeScript**, **Vite** e **Vitest**.
 
+<img width="1348" height="541" alt="image" src="https://github.com/user-attachments/assets/29233671-ad23-4668-a9d8-973f84dccebb" />
+
+
+
 O objetivo deste projeto é demonstrar uma esteira automatizada de validação, testes e build de uma aplicação front-end, utilizando Jenkins rodando localmente via Docker e código versionado no GitHub.
 
 ---
